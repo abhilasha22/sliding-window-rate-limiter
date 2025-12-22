@@ -98,3 +98,24 @@ Client → API Gateway / Sidecar → Rate Limiter → Model Service
 .Centralized rate limit enforcement
 .Horizontal scaling across multiple instances
 .Metrics & monitoring per user/service
+
+Start the FastAPI server:
+uvicorn main:app --reload
+
+Testing the API (No curl required):
+http://127.0.0.1:8000/predict?user_id=user123
+
+After exceeding the limit, the API returns:
+HTTP 429 - Rate limit exceeded
+
+FastAPI provides an interactive UI:
+
+http://127.0.0.1:8000/docs
+
+
+Steps:
+
+Open /predict
+Click Try it out
+Enter user_id
+Click Execute
